@@ -1,156 +1,184 @@
 (function () {
-  var STORAGE_KEY = "draft-proofed";
-  var root = document.querySelector("[data-draft]");
+  var root = document.querySelector("[data-career-quest]");
   if (!root) return;
 
-  var prompt = document.querySelector("#draft-prompt");
-  var optionsBox = document.querySelector("#draft-options");
-  var score = document.querySelector("#draft-score");
-  var stamp = document.querySelector("#draft-stamp");
-  var reset = document.querySelector("#draft-reset");
-  var buttons = Array.prototype.slice.call(root.querySelectorAll(".proof"));
-  var active = null;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-quest-tab]"));
+  var panels = Array.prototype.slice.call(root.querySelectorAll("[data-quest-panel]"));
+  var cards = Array.prototype.slice.call(root.querySelectorAll("[data-quest-card]"));
+  var progress = root.querySelector("#quest-progress");
+  var progressLabel = root.querySelector("#quest-progress-label");
+  var resetButton = root.querySelector("#quest-reset");
+  var questionCount = root.querySelector("#quiz-count");
+  var questionTitle = root.querySelector("#quiz-question");
+  var optionsBox = root.querySelector("#quiz-options");
+  var feedback = root.querySelector("#quiz-feedback");
+  var nextButton = root.querySelector("#quiz-next");
+  var badge = root.querySelector("#quest-badge");
 
-  function readSolved() {
-    try {
-      var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return new Set(Array.isArray(parsed) ? parsed : []);
-    } catch (error) {
-      return new Set();
+  var questions = [
+    {
+      prompt: "Where did Vaqif begin his school years?",
+      options: ["School No. 308 in Yasamal", "ADA University", "Technical-Humanitarian Lyceum"],
+      answer: 0,
+      hint: "Look for the first stop in the School Path stage."
+    },
+    {
+      prompt: "Which medal did he earn at the 2022 RFM tournament?",
+      options: ["Gold in mathematics", "Bronze in physics", "Silver in informatics"],
+      answer: 1,
+      hint: "It was a physics medal, earned in 7th grade."
+    },
+    {
+      prompt: "Which set lists the international informatics events he participated in?",
+      options: ["IATI, APOI, and EJOI", "IMO, IPhO, and IChO", "RFM, IELTS, and Buraxılış"],
+      answer: 0,
+      hint: "The initials begin with I, A, and E."
+    },
+    {
+      prompt: "What is his overall IELTS band score?",
+      options: ["6.5", "7.0", "7.5"],
+      answer: 1,
+      hint: "It is listed in the Exams & Athletics stage."
     }
+  ];
+
+  var totalXp = cards.reduce(function (sum, card) {
+    return sum + (Number(card.getAttribute("data-xp")) || 0);
+  }, 0);
+  var earnedXp = 0;
+  var questionIndex = 0;
+  var questionAnswered = false;
+  var quizComplete = false;
+
+  function activateTab(tab, moveFocus) {
+    var stage = tab.getAttribute("data-quest-tab");
+    tabs.forEach(function (item) {
+      var selected = item === tab;
+      item.setAttribute("aria-selected", selected ? "true" : "false");
+      item.setAttribute("tabindex", selected ? "0" : "-1");
+      item.classList.toggle("is-active", selected);
+    });
+    panels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-quest-panel") !== stage;
+    });
+    if (moveFocus) tab.focus();
   }
 
-  function writeSolved(solved) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(solved)));
-    } catch (error) {
-      /* The draft still updates on screen if storage is blocked. */
-    }
-  }
-
-  var solved = readSolved();
-
-  function optionsFor(button) {
-    return (button.getAttribute("data-options") || "")
-      .split("|")
-      .map(function (item) {
-        return item.trim();
-      })
-      .filter(Boolean);
-  }
-
-  function setPrompt(text) {
-    if (prompt) prompt.textContent = text;
+  function updateProgress() {
+    if (progress) progress.value = earnedXp;
+    if (progressLabel) progressLabel.textContent = earnedXp + " / " + totalXp + " XP";
   }
 
   function clearOptions() {
-    if (!optionsBox) return;
     while (optionsBox.firstChild) optionsBox.removeChild(optionsBox.firstChild);
   }
 
-  function updateStatus() {
-    if (score) score.textContent = solved.size + " of " + buttons.length + " set";
-    var done = buttons.length > 0 && solved.size === buttons.length;
-    if (stamp) stamp.hidden = !done;
-    if (done) {
-      active = null;
-      clearOptions();
-      setPrompt("Five of five. The draft matches the site.");
-    }
-  }
-
-  function lock(button) {
-    button.textContent = button.getAttribute("data-answer") || button.textContent;
-    button.disabled = true;
-    button.classList.add("is-set");
-    button.classList.remove("is-active");
-  }
-
-  function onProofClick(event) {
-    var button = event.currentTarget;
-    if (button.disabled) return;
-    if (active && active !== button) active.classList.remove("is-active");
-    active = button;
-    button.classList.add("is-active");
-    renderChoices(button);
-  }
-
-  function arm(button) {
-    var answer = (button.textContent || "").trim();
-    var decoy = (button.getAttribute("data-decoy") || "").trim();
-    var id = button.getAttribute("data-proof");
-    var options = optionsFor(button);
-    button.setAttribute("data-answer", answer);
-    button.addEventListener("click", onProofClick);
-
-    if (!id || !decoy || !answer || decoy === answer || options.indexOf(answer) === -1 || options.indexOf(decoy) === -1) {
-      lock(button);
-      if (id) solved.add(id);
-      return;
-    }
-
-    if (solved.has(id)) {
-      lock(button);
-      return;
-    }
-
-    button.textContent = decoy;
-  }
-
-  function renderChoices(button) {
+  function renderQuestion() {
+    var question = questions[questionIndex];
+    questionAnswered = false;
+    questionCount.textContent = "Question " + (questionIndex + 1) + " of " + questions.length;
+    questionTitle.textContent = question.prompt;
+    feedback.textContent = "Choose an answer.";
+    feedback.removeAttribute("data-result");
+    nextButton.hidden = true;
     clearOptions();
-    setPrompt("The draft says “" + button.textContent.trim() + "”. Which reading should stand?");
-    optionsFor(button).forEach(function (option) {
-      var choice = document.createElement("button");
-      choice.type = "button";
-      choice.className = "choice";
-      choice.textContent = option;
-      choice.addEventListener("click", function () {
-        choose(button, choice, option);
+
+    question.options.forEach(function (option, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-option";
+      button.textContent = option;
+      button.addEventListener("click", function () {
+        answerQuestion(button, index);
       });
-      optionsBox.appendChild(choice);
+      optionsBox.appendChild(button);
     });
   }
 
-  function choose(button, choice, option) {
-    var answer = button.getAttribute("data-answer");
-    if (option !== answer) {
-      choice.classList.add("is-wrong");
-      choice.disabled = true;
-      setPrompt("That doesn’t match. Try another reading.");
+  function finishQuiz() {
+    quizComplete = true;
+    questionCount.textContent = "Checkpoint complete";
+    feedback.textContent = "Every answer checks out. You completed all four fact checks.";
+    feedback.setAttribute("data-result", "correct");
+    nextButton.hidden = true;
+    badge.hidden = false;
+  }
+
+  function answerQuestion(button, selectedIndex) {
+    if (questionAnswered || quizComplete) return;
+
+    var question = questions[questionIndex];
+    if (selectedIndex !== question.answer) {
+      button.disabled = true;
+      button.classList.add("is-wrong");
+      feedback.textContent = "Not quite. " + question.hint;
+      feedback.setAttribute("data-result", "wrong");
       return;
     }
 
-    var id = button.getAttribute("data-proof");
-    solved.add(id);
-    writeSolved(solved);
-    lock(button);
-    active = null;
-    clearOptions();
-    setPrompt("That matches.");
-    updateStatus();
-  }
-
-  buttons.forEach(arm);
-  updateStatus();
-  if (solved.size !== buttons.length) {
-    setPrompt("Select an underlined word in the essay.");
-  }
-
-  if (reset) {
-    reset.addEventListener("click", function () {
-      solved = new Set();
-      writeSolved(solved);
-      active = null;
-      clearOptions();
-      buttons.forEach(function (button) {
-        button.disabled = false;
-        button.classList.remove("is-set", "is-active");
-        var decoy = button.getAttribute("data-decoy");
-        if (decoy) button.textContent = decoy;
-      });
-      setPrompt("Select an underlined word in the essay.");
-      updateStatus();
+    questionAnswered = true;
+    Array.prototype.forEach.call(optionsBox.querySelectorAll("button"), function (option) {
+      option.disabled = true;
     });
+    button.classList.add("is-correct");
+    feedback.textContent = "Correct. " + question.hint;
+    feedback.setAttribute("data-result", "correct");
+
+    if (questionIndex === questions.length - 1) {
+      finishQuiz();
+    } else {
+      nextButton.hidden = false;
+    }
   }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      activateTab(tab, false);
+    });
+    tab.addEventListener("keydown", function (event) {
+      var nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
+
+      event.preventDefault();
+      activateTab(tabs[nextIndex], true);
+    });
+  });
+
+  cards.forEach(function (card) {
+    card.addEventListener("toggle", function () {
+      if (!card.open || card.getAttribute("data-awarded") === "true") return;
+      card.setAttribute("data-awarded", "true");
+      earnedXp += Number(card.getAttribute("data-xp")) || 0;
+      updateProgress();
+    });
+  });
+
+  nextButton.addEventListener("click", function () {
+    if (!questionAnswered || quizComplete) return;
+    questionIndex += 1;
+    renderQuestion();
+    questionTitle.focus();
+  });
+
+  resetButton.addEventListener("click", function () {
+    cards.forEach(function (card) {
+      card.open = false;
+      card.removeAttribute("data-awarded");
+    });
+    earnedXp = 0;
+    updateProgress();
+    activateTab(tabs[0], false);
+    questionIndex = 0;
+    questionAnswered = false;
+    quizComplete = false;
+    badge.hidden = true;
+    renderQuestion();
+  });
+
+  updateProgress();
+  renderQuestion();
 })();

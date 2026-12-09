@@ -14,7 +14,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Vaqif Seyidzade</title>
-  <meta name="description" content="A short biography of Vaqif Seyidzade, SITE 1101 at ADA University, with a small game that asks you to proof five words.">
+  <meta name="description" content="Vaqif Seyidzade’s path through schools, informatics and physics olympiads, exam milestones, and athletic training.">
   <meta name="author" content="Vaqif Seyidzade">
   <meta name="theme-color" content="#FAF9F6">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -56,38 +56,243 @@
 
   <main id="content">
     <div class="wrap">
-      <p class="page-index">02 — About</p>
-      <div class="split">
-        <aside class="draft-panel">
-          <p class="kicker">A small game</p>
-          <h2>Proof the draft</h2>
-          <p>Five underlined words are showing a wrong reading. Pick the one that fits the rest of the site: the course, the GitHub date, and how these pages were built. Your picks stay in this browser.</p>
-          <p class="score" id="draft-score">0 of 5 set</p>
-          <p class="stamp" id="draft-stamp" hidden>Draft proofed</p>
-          <button class="text-button" id="draft-reset" type="button">Reset the draft</button>
-          <figure class="aside-figure frame">
-            <img src="assets/images/mark.svg" width="800" height="1000" alt="Typographic monogram with the letters VS on an off-white field">
-            <figcaption>Same mark as the home page.</figcaption>
-          </figure>
-        </aside>
+      <header class="page-head about-heading">
+        <p class="page-index">02 — About</p>
+        <h1>A path made<br>one step at a time.</h1>
+        <p class="lede">From a school in Yasamal to ADA University, with a few olympiad rooms, exam halls, and training mats along the way.</p>
+      </header>
 
-        <div>
-          <div class="tray" id="draft-tray">
-            <p class="tray__prompt" id="draft-prompt">Select an underlined word in the essay.</p>
-            <div class="tray__options" id="draft-options"></div>
+      <section class="about-section" aria-labelledby="school-path-title">
+        <div class="about-section__heading">
+          <p class="kicker">01 / School path</p>
+          <div>
+            <h2 id="school-path-title">Five places of learning</h2>
+            <p class="about-section__intro">Each move brought a different focus. The sequence began in Yasamal and now continues at ADA University.</p>
           </div>
-          <article class="essay prose" data-draft>
-            <h2>Biography</h2>
-            <p>My name is Vaqif Seyidzade. I study at ADA University, and this semester I am in SITE 1101, Principles of <button type="button" class="proof" data-proof="field" data-decoy="computer science" data-options="computer science|information systems|data science">information systems</button>. The definition we keep using is plain enough: an information system takes something in, works on it, sends something out, and checks whether that output was any good.</p>
-            <p>I care more about that loop than about collecting product names. Under the hood this site is <button type="button" class="proof" data-proof="stack" data-decoy="a React app" data-options="a React app|a WordPress theme|plain HTML">plain HTML</button>: one stylesheet and two scripts. If a picture fails to load, the page says so in type instead of showing <button type="button" class="proof" data-proof="picture" data-decoy="a blank hole" data-options="a blank hole|a broken icon|an advertisement">a broken icon</button>. The light and dark themes stay in this browser.</p>
-            <p>The GitHub name on the navigation is useradicto. I opened it in <button type="button" class="proof" data-proof="opened" data-decoy="March 2019" data-options="March 2019|December 2023|September 2026">December 2023</button>. As I write this, there is still nothing public on it. This website is what I want to put there first.</p>
-            <p>The ideas I am trying to keep straight are ordinary and easy to blur: data is not yet information, <button type="button" class="proof" data-proof="gate" data-decoy="a pie chart" data-options="a pie chart|a login screen|a logic gate">a logic gate</button> is a circuit before it is a symbol, and a network is mostly other machines agreeing on a format. The projects page is the lab version of that list.</p>
-          </article>
-          <noscript>
-            <p class="note">JavaScript is off, so the essay stays in its corrected form and the theme stays light.</p>
-          </noscript>
         </div>
-      </div>
+        <ol class="school-timeline">
+          <li>
+            <span class="school-timeline__index">01</span>
+            <div class="school-timeline__place">
+              <p class="meta">Yasamal</p>
+              <h3>School No. 308</h3>
+            </div>
+            <p>The first stop in my school years, in the Yasamal district of Baku.</p>
+          </li>
+          <li>
+            <span class="school-timeline__index">02</span>
+            <div class="school-timeline__place">
+              <p class="meta">Secondary school</p>
+              <h3>Technical-Humanitarian Lyceum</h3>
+            </div>
+            <p>A change of school and a broader mix of technical and humanities subjects.</p>
+          </li>
+          <li>
+            <span class="school-timeline__index">03</span>
+            <div class="school-timeline__place">
+              <p class="meta">STEM focus</p>
+              <h3>Physics, Mathematics and Informatics Lyceum</h3>
+            </div>
+            <p>More time with the subjects that now shape my interests in programming and problem-solving.</p>
+          </li>
+          <li>
+            <span class="school-timeline__index">04</span>
+            <div class="school-timeline__place">
+              <p class="meta">Graduation</p>
+              <h3>Lyceum named after Academician Zarifa Aliyeva</h3>
+            </div>
+            <p>The school I graduated from before starting university.</p>
+          </li>
+          <li>
+            <span class="school-timeline__index">05</span>
+            <div class="school-timeline__place">
+              <p class="meta">Now</p>
+              <h3>ADA University</h3>
+            </div>
+            <p>Currently a first-year student, studying information systems in Baku.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="about-section" aria-labelledby="olympiads-title">
+        <div class="about-section__heading">
+          <p class="kicker">02 / Olympiads &amp; camps</p>
+          <div>
+            <h2 id="olympiads-title">Learning under pressure</h2>
+            <p class="about-section__intro">Contest problems taught me to slow down, test an idea, and keep going when the first approach does not work.</p>
+          </div>
+        </div>
+        <div class="about-facts-grid">
+          <article class="about-fact">
+            <p class="about-fact__label">2022 · Physics</p>
+            <h3>Republic Subject Tournament</h3>
+            <p>Bronze medal in physics at the Republic Subject Tournament (RFM) as a 7th-grade student.</p>
+          </article>
+          <article class="about-fact">
+            <p class="about-fact__label">Informatics</p>
+            <h3>Three national bronze medals</h3>
+            <p>Three bronze medals in the Republic Olympiad in Informatics after 2022.</p>
+          </article>
+          <article class="about-fact">
+            <p class="about-fact__label">International contests</p>
+            <h3>IATI · APOI · EJOI</h3>
+            <p>Participated in the International Advanced Tournament in Informatics, Asia-Pacific Olympiad in Informatics, and European Junior Olympiad in Informatics.</p>
+          </article>
+          <article class="about-fact">
+            <p class="about-fact__label">Programming camp · 2025</p>
+            <h3>Constructor University</h3>
+            <p>Attended the university’s programming training camp in Azerbaijan last year.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="exams-title">
+        <div class="about-section__heading">
+          <p class="kicker">03 / Exams &amp; athletics</p>
+          <div>
+            <h2 id="exams-title">Study, then switch gears</h2>
+            <p class="about-section__intro">A few numbers from the exam room, and a longer record of showing up to train.</p>
+          </div>
+        </div>
+        <div class="about-facts-grid about-facts-grid--three">
+          <article class="about-fact about-fact--number">
+            <p class="about-fact__label">9th-grade Buraxılış</p>
+            <p class="about-fact__number">265</p>
+            <p>Exam score</p>
+          </article>
+          <article class="about-fact about-fact--number">
+            <p class="about-fact__label">11th-grade Buraxılış</p>
+            <p class="about-fact__number">270</p>
+            <p>Exam score</p>
+          </article>
+          <article class="about-fact about-fact--number">
+            <p class="about-fact__label">English</p>
+            <p class="about-fact__number">7.0</p>
+            <p>IELTS overall band score</p>
+          </article>
+          <article class="about-fact about-fact--sport">
+            <p class="about-fact__label">Training</p>
+            <h3>Judo · MMA · Gym</h3>
+            <p>About four years of judo, one year of MMA, and around three years of gym training.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="career-quest" data-career-quest aria-labelledby="quest-title">
+        <header class="quest__header">
+          <div>
+            <p class="kicker">Interactive resume · Bonus quest</p>
+            <h2 id="quest-title">Career &amp; Milestone Quest</h2>
+            <p>Open a milestone card to add XP. Then take the four-question fact check to earn the completion badge.</p>
+          </div>
+          <button class="quest-reset" id="quest-reset" type="button">Reset quest</button>
+        </header>
+
+        <div class="quest-progress">
+          <div class="quest-progress__labels">
+            <p class="quest-progress__title">Milestone XP</p>
+            <p id="quest-progress-label">0 / 130 XP</p>
+          </div>
+          <progress id="quest-progress" max="130" value="0" aria-label="Milestone experience points"></progress>
+          <p class="quest-progress__hint">Open each card once to complete the bar.</p>
+        </div>
+
+        <div class="quest-tabs" role="tablist" aria-label="Quest stages">
+          <button class="quest-tab is-active" id="tab-school" type="button" role="tab" aria-selected="true" aria-controls="panel-school" tabindex="0" data-quest-tab="school">01 · School Path</button>
+          <button class="quest-tab" id="tab-olympiads" type="button" role="tab" aria-selected="false" aria-controls="panel-olympiads" tabindex="-1" data-quest-tab="olympiads">02 · Olympiads &amp; Camp</button>
+          <button class="quest-tab" id="tab-exams" type="button" role="tab" aria-selected="false" aria-controls="panel-exams" tabindex="-1" data-quest-tab="exams">03 · Exams &amp; Athletics</button>
+        </div>
+
+        <div class="quest-stage" id="panel-school" role="tabpanel" aria-labelledby="tab-school" data-quest-panel="school">
+          <p class="quest-stage__intro">Trace the route from the first school in Yasamal to university.</p>
+          <div class="quest-card-grid">
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">School stop 01</span><strong>School No. 308</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Vaqif began at School No. 308 in Yasamal.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">School stop 02</span><strong>Technical-Humanitarian Lyceum</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>The next move was to the Technical-Humanitarian Lyceum.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">School stop 03</span><strong>Physics, Mathematics and Informatics Lyceum</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>A specialist lyceum focused on physics, mathematics, and informatics.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">School stop 04</span><strong>Lyceum named after Academician Zarifa Aliyeva</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Vaqif graduated from the Lyceum named after Academician Zarifa Aliyeva.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">Current chapter</span><strong>ADA University</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>He is now a first-year student at ADA University.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="quest-stage" id="panel-olympiads" role="tabpanel" aria-labelledby="tab-olympiads" data-quest-panel="olympiads" hidden>
+          <p class="quest-stage__intro">A physics medal, informatics contests, and a programming camp.</p>
+          <div class="quest-card-grid">
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">Physics · 2022</span><strong>RFM bronze</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Bronze in physics at the RFM Republic Subject Tournament as a 7th grader.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">Republic Olympiad</span><strong>Three informatics bronzes</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Three bronze medals in the Republic Olympiad in Informatics after 2022.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">International stage</span><strong>IATI · APOI · EJOI</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Participation in three international informatics olympiads and tournaments.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">Programming camp · 2025</span><strong>Constructor University</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Attended a Constructor University programming training camp in Azerbaijan.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="quest-stage" id="panel-exams" role="tabpanel" aria-labelledby="tab-exams" data-quest-panel="exams" hidden>
+          <p class="quest-stage__intro">Exam scores, English, and a few years of training across three sports.</p>
+          <div class="quest-card-grid">
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">9th grade</span><strong>Buraxılış · 265</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Score of 265 in the 9th-grade Buraxılış exam.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">11th grade</span><strong>Buraxılış · 270</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>Score of 270 in the 11th-grade Buraxılış exam.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">English</span><strong>IELTS · 7.0</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>An overall IELTS band score of 7.0.</p>
+            </details>
+            <details class="quest-card" data-quest-card data-xp="10">
+              <summary><span class="quest-card__copy"><span class="quest-card__step">Training</span><strong>Judo · MMA · Gym</strong></span><span class="quest-card__xp">+10 XP</span></summary>
+              <p>About four years of judo, one year of MMA, and around three years in the gym.</p>
+            </details>
+          </div>
+        </div>
+
+        <section class="quest-quiz" aria-labelledby="quiz-title">
+          <div class="quest-quiz__heading">
+            <p class="kicker">Final checkpoint</p>
+            <h3 id="quiz-title">Four quick fact checks</h3>
+            <p>One question at a time. Get all four right to finish the quest.</p>
+          </div>
+          <div class="quiz-card">
+            <p class="quiz-card__count" id="quiz-count">Question 1 of 4</p>
+            <h4 id="quiz-question" tabindex="-1"></h4>
+            <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite">Choose an answer to begin.</p>
+            <button class="button button--primary quiz-next" id="quiz-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+            <div class="quest-badge" id="quest-badge" role="status" hidden>
+              <span class="quest-badge__seal" aria-hidden="true">✓</span>
+              <span><strong>Quest complete</strong><span>4 / 4 fact checks · Career &amp; Milestone Quest</span></span>
+            </div>
+          </div>
+        </section>
+        <noscript><p class="note">The school, olympiad, exam, and sports details above are available without JavaScript. The quest controls need JavaScript to run.</p></noscript>
+      </section>
     </div>
   </main>
 
