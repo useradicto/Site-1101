@@ -1,15 +1,18 @@
 # Vaqif Seyidzade — SITE 1101
 
-A static portfolio for **SITE 1101: Principles of Information Systems** at ADA University. It introduces Vaqif Seyidzade, highlights his academic and athletic milestones, and documents three Team 19 course projects. The site uses semantic HTML, CSS, and vanilla JavaScript; there is no package manager or build step.
+A static portfolio for **SITE 1101: Principles of Information Systems** at ADA University. It introduces Vaqif Seyidzade, a first-year student and competitive programmer, and documents his academic and athletic milestones, three Team 19 course projects, and other work. The site uses semantic HTML, CSS, and vanilla JavaScript; there is no package manager or build step.
 
 GitHub: [useradicto](https://github.com/useradicto)
 
 ## Pages and features
 
-- **Home** — Short introduction, achievements, and links to selected coursework.
-- **About** — School progression, olympiad and camp experience, exam scores, sports, and the interactive Career & Milestone Quest.
-- **Projects** — Three embedded project videos, category filters, expandable project notes, and a link to the programming and olympiad profile.
+- **Home** — Introduction, achievements, coursework highlights, the mini-game, Contact Me, and Feedback.
+- **About** — School progression, olympiad and camp experience, sports, and the interactive Career & Milestone Quest. Government university entrance/state exam scores: **265 points in 9th grade** and **270 points in 11th grade**. IELTS: **7.0 overall**, with **7.5 Listening**, **6.5 Reading**, **6.5 Writing**, and **6.5 Speaking**.
+- **Projects** — Project 1 (logic gates, **10.5 / 10**), Project 2 (Hour of Code / Hour of AI at Bilajari School), and Project 3 (EV3 / Mindstorms robotics), each with an embedded YouTube video and a direct watch link. Also includes expandable notes, a link to the [Bobo Sushi Baku website](https://bobosushibaku.netlify.app/), [GitHub](https://github.com/useradicto), and Codeforces profile [lilpluton](https://codeforces.com/profile/lilpluton).
+- **Bobo Sushi & Logic Rush** — A 30-second order-and-logic game with a live timer, score, restart control, and browser-local best score.
 - **Theme** — Light and dark themes, with the selected theme saved in the browser’s local storage.
+- **Contact Me** — Instagram [@vagifszade](https://instagram.com/vagifszade), [vaqifs.sv@gmail.com](mailto:vaqifs.sv@gmail.com) with a copy-to-clipboard button, and [GitHub](https://github.com/useradicto).
+- **Feedback** — Visitors can submit a name and message, with optional topic and rating. Entries are displayed and stored only in the current browser’s local storage; static GitHub Pages does not send them to Vaqif.
 - **Responsive embeds** — YouTube videos use 16:9 containers and include direct “Watch on YouTube” links.
 
 ## Project structure
@@ -22,6 +25,8 @@ css/
   styles.css               Shared layout, themes, and responsive styles
 js/
   main.js                  Theme, navigation, year, and image fallbacks
+  minigame.js              Bobo Sushi & Logic Rush game and best score
+  contact-feedback.js      Email copying and browser-local feedback
   gamified-about.js        About-page milestone quest and quiz
   projects.js              Project category filters
 assets/
@@ -47,17 +52,21 @@ python3 -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000). Stop the server with `Ctrl+C`. Serving over HTTP is recommended so local storage and relative assets behave consistently. Google Fonts and YouTube videos require an internet connection; each project video also has a direct YouTube link.
 
+The home page’s feedback form stores entries in this browser’s `localStorage`; on a static GitHub Pages deployment, feedback is not sent to the site owner or shared across visitors. Use an external form service or a backend if you need to collect submissions centrally.
+
 ## Project videos
 
-The project page embeds these videos using `youtube-nocookie.com`:
+The Projects page embeds these three Team 19 videos using `youtube-nocookie.com`. Each video also has a direct YouTube watch link:
 
-| Project | Embed ID | Watch on YouTube |
-| --- | --- | --- |
-| Project 1 — Logic gates | `r0577YHc6mA` | [Open video](https://www.youtube.com/watch?v=r0577YHc6mA) |
-| Hour of Code / Hour of AI — Bilajari School | `iyg2rI6tQaw` | [Open video](https://www.youtube.com/watch?v=iyg2rI6tQaw) |
-| EV3 / Mindstorms robotics | `P60LoQL7lPM` | [Open video](https://www.youtube.com/watch?v=P60LoQL7lPM) |
+| Project | Video | Embed ID | Watch on YouTube |
+| --- | --- | --- | --- |
+| Project 1 — Logic gates (10.5 / 10) | NOT and AND gates on a breadboard | `r0577YHc6mA` | [Watch Project 1](https://www.youtube.com/watch?v=r0577YHc6mA) |
+| Project 2 — Hour of Code / Hour of AI | Bilajari School outreach | `iyg2rI6tQaw` | [Watch Project 2](https://www.youtube.com/watch?v=iyg2rI6tQaw) |
+| Project 3 — Robotics | EV3 / Mindstorms line-following project | `P60LoQL7lPM` | [Watch Project 3](https://www.youtube.com/watch?v=P60LoQL7lPM) |
 
 Each iframe has a descriptive title and sits in the shared `.video-embed` 16:9 wrapper. Keep the direct watch link alongside any new embed so visitors still have a route to the video if embedding is unavailable.
+
+The Bobo Sushi Baku website is linked directly at [bobosushibaku.netlify.app](https://bobosushibaku.netlify.app/); the portfolio uses a preview card instead of an iframe, so the link works even if the live site blocks embedding.
 
 ## Deploy with GitHub Pages
 
