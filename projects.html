@@ -14,7 +14,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects — Vaqif Seyidzade</title>
-  <meta name="description" content="Four SITE 1101 projects from Fall 2026: logic gates, Hour of Code, a LEGO robot, and this website.">
+  <meta name="description" content="SITE 1101 projects by Vaqif Seyidzade and Team 19: logic gates, Hour of Code at Bilajari School, EV3 robotics, and informatics olympiads.">
   <meta name="author" content="Vaqif Seyidzade">
   <meta name="theme-color" content="#FAF9F6">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -59,61 +59,117 @@
       <header class="page-head">
         <p class="page-index">03 — Projects</p>
         <h1>Projects</h1>
-        <p class="lede">Four projects sit on the SITE 1101 calendar this fall. The first three were team labs. I can describe the brief. The breadboard and the robot are not in a public repository, so there is no demo link under them.</p>
+        <p class="lede">Three Team 19 projects, from transistors on a breadboard to a robot following a line. Each video opens here, with a direct YouTube link if you would rather watch it there.</p>
       </header>
 
+      <section class="project-filters" aria-label="Filter projects">
+        <div class="project-filter__buttons" role="group" aria-label="Project categories">
+          <button class="project-filter is-active" type="button" aria-pressed="true" data-project-filter="all">All</button>
+          <button class="project-filter" type="button" aria-pressed="false" data-project-filter="logic-gates">Logic Gates</button>
+          <button class="project-filter" type="button" aria-pressed="false" data-project-filter="outreach">Outreach</button>
+          <button class="project-filter" type="button" aria-pressed="false" data-project-filter="robotics">Robotics</button>
+        </div>
+        <p class="project-filter__status" id="project-filter-status" aria-live="polite">Showing all 3 projects.</p>
+      </section>
+
       <div class="project-list">
-        <article class="project" id="gates">
-          <p class="project__index">01</p>
-          <figure class="frame">
-            <img src="assets/images/project-gates.svg" width="640" height="400" alt="Line drawing of an AND gate with two inputs and one output">
-          </figure>
-          <div>
-            <p class="meta">Team · Project 1 · 10.5/10</p>
-            <h2>Logic on a breadboard</h2>
-            <p>Build basic gates from transistors and ordinary parts. AND, OR, and NOT have to show up as a voltage before they become a symbol in a notebook. The drawing here is the symbol. The lab was the messier version, with wires.</p>
+        <article class="project-card" id="gates" data-category="logic-gates">
+          <header class="project-card__header">
+            <p class="project__index">01 <span>/ Team 19</span></p>
+            <div class="project-card__title">
+              <p class="meta">SITE 1101 · Project 1</p>
+              <h2>NOT and AND gates, built by hand</h2>
+            </div>
+            <p class="project-score"><span>Score</span>10.5 / 10</p>
+          </header>
+          <div class="project-card__content">
+            <div class="project-card__media">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/r0577YHc6mA" title="Team 19 Project 1: building NOT and AND logic gates on a breadboard" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <a class="video-watch" href="https://www.youtube.com/watch?v=r0577YHc6mA" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+            <div class="project-card__details">
+              <p>Our Team 19 build was about getting the logic to work in real hardware, then finding the fault when it did not. We assembled and troubleshot NOT and AND gates on a breadboard, and earned 10.5 out of 10 points.</p>
+              <details class="project-notes">
+                <summary>Build notes &amp; team</summary>
+                <div class="project-notes__body">
+                  <p>The circuits used transistors, resistors, push buttons, power rails, and LEDs. We checked the connections and outputs as we worked through each gate.</p>
+                  <p><strong>Team 19:</strong> Vaqif Seyidzade (team leader), Fidan Allahverdiyeva, Elnur Mirzali, and Vasif Bananyarski.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </article>
 
-        <article class="project" id="hour">
-          <p class="project__index">02</p>
-          <figure class="frame">
-            <img src="assets/images/project-code.svg" width="640" height="400" alt="Three horizontal rules of different lengths, like lines of a short program, with an amber cursor">
-          </figure>
-          <div>
-            <p class="meta">Team · Project 2</p>
-            <h2>Hour of Code at Bilajari School</h2>
-            <p>A short programming activity at Bilajari School, built around sequence, a choice, and a loop. In class that trio is called name binding, selection, and repetition: do these steps, sometimes skip, sometimes go again.</p>
+        <article class="project-card" id="hour" data-category="outreach">
+          <header class="project-card__header">
+            <p class="project__index">02 <span>/ Team 19</span></p>
+            <div class="project-card__title">
+              <p class="meta">SITE 1101 · Hour of Code &amp; Hour of AI</p>
+              <h2>Algorithms, taught through play</h2>
+            </div>
+            <p class="project-score project-score--label">Bilajari School</p>
+          </header>
+          <div class="project-card__content">
+            <div class="project-card__media">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/iyg2rI6tQaw" title="Team 19 Hour of Code and Hour of AI session at Bilajari School" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <a class="video-watch" href="https://www.youtube.com/watch?v=iyg2rI6tQaw" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+            <div class="project-card__details">
+              <p>We brought Team 19’s Hour of Code visit to Bilajari School, with an Hour of AI activity built around algorithms and interactive, game-based problem solving. The aim was to make the ideas something students could try, not just listen to.</p>
+              <details class="project-notes">
+                <summary>Session notes</summary>
+                <div class="project-notes__body">
+                  <p>We introduced the activity, then guided students as they worked through it individually and in small groups. We finished by presenting certificates and thanking everyone who took part.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </article>
 
-        <article class="project" id="robot">
-          <p class="project__index">03</p>
-          <figure class="frame">
-            <img src="assets/images/project-robot.svg" width="640" height="400" alt="Grid diagram with a square marker, a path, and an amber goal">
-          </figure>
-          <div>
-            <p class="meta">Team · Project 3</p>
-            <h2>Robotics: a robot on the floor</h2>
-            <p>Program a LEGO robot. An instruction that looked finished on a screen has to survive a motor, a sensor, and a floor. The picture is a grid and a path, which is as close as a static page gets to that afternoon.</p>
-          </div>
-        </article>
-
-        <article class="project" id="site">
-          <p class="project__index">04</p>
-          <figure class="frame">
-            <img src="assets/images/project-site.svg" width="640" height="400" alt="Wireframe of a page with a header bar, a title block, and three columns">
-          </figure>
-          <div>
-            <p class="meta">Individual · Project 4</p>
-            <h2>The site you are on</h2>
-            <p>A personal site in HTML, CSS, and JavaScript. The stylesheet and <code class="token">main.js</code> are shared. The About page has its own script, so the game does not load anywhere else. There is no build step. If you are reading this, you are looking at the delivered files.</p>
-            <p class="note">The pieces I wanted to get right are the ones you can check: a sticky bar, a theme that remains after a reload, a stand-in when a picture fails, and five words on the About page that you can set back.</p>
+        <article class="project-card" id="robot" data-category="robotics">
+          <header class="project-card__header">
+            <p class="project__index">03 <span>/ Team 19</span></p>
+            <div class="project-card__title">
+              <p class="meta">SITE 1101 · EV3 / Mindstorms</p>
+              <h2>A line-following robot, tuned on the floor</h2>
+            </div>
+            <p class="project-score project-score--label">Robotics</p>
+          </header>
+          <div class="project-card__content">
+            <div class="project-card__media">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/P60LoQL7lPM" title="Team 19 EV3 Mindstorms robotics project: testing paths and line-following control" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <a class="video-watch" href="https://www.youtube.com/watch?v=P60LoQL7lPM" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+            <div class="project-card__details">
+              <p>Our Team 19 EV3 / Mindstorms project took a few rounds of practical troubleshooting before the robot was ready to run. We tested a rectangle path, then moved on to a more complex route and tuned the line-following behavior against the real surface.</p>
+              <details class="project-notes">
+                <summary>Control-loop notes</summary>
+                <div class="project-notes__body">
+                  <p>The reflected-light sensor ran in a 5 ms control loop. We normalized the sensor error to the range −1 to 1 and used a threshold of 25 at the black/white edge. A PD controller applied steering correction; a recovery spin helped the robot find the line again if it lost it.</p>
+                  <p>EV3 buttons handled start and stop. We also had to work around lab cable, folder, and power issues before we could focus on the route itself.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </article>
       </div>
 
-      <p class="closing">The calendar and the wording of the labs live on the <a href="https://ada-site.github.io/SITE-1101/" target="_blank" rel="noopener noreferrer">SITE 1101 course site<span class="visually-hidden"> (opens in a new tab)</span></a>. If a date there moves, that page wins.</p>
+      <article class="olympiad-card">
+        <div>
+          <p class="kicker">Beyond the course projects</p>
+          <h2>Competitive programming &amp; olympiads</h2>
+          <p>Three bronze medals in the Republic Olympiad in Informatics after 2022, plus a 2022 7th-grade bronze in physics at the RFM Republic Subject Tournament. I have also participated in IATI, APOI, and EJOI, and attended the Constructor University programming training camp in Azerbaijan in 2025.</p>
+        </div>
+        <a class="button button--primary" href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <p class="closing">Project briefs and course details are on the <a href="https://ada-site.github.io/SITE-1101/" target="_blank" rel="noopener noreferrer">SITE 1101 course site<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
     </div>
   </main>
 
@@ -139,5 +195,6 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>
