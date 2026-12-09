@@ -23,22 +23,30 @@
       hint: "Look for the first stop in the School Path stage."
     },
     {
-      prompt: "Which medal did he earn at the 2022 RFM tournament?",
+      prompt: "Which medal did Vaqif earn at the 2022 RFM tournament?",
       options: ["Gold in mathematics", "Bronze in physics", "Silver in informatics"],
       answer: 1,
       hint: "It was a physics medal, earned in 7th grade."
     },
     {
-      prompt: "Which set lists the international informatics events he participated in?",
-      options: ["IATI, APOI, and EJOI", "IMO, IPhO, and IChO", "RFM, IELTS, and Buraxılış"],
+      prompt: "What were Vaqif's government university entrance/state exam scores?",
+      options: [
+        "265 points in 9th grade and 270 points in 11th grade",
+        "270 points in 9th grade and 265 points in 11th grade",
+        "265 points in both grades"
+      ],
       answer: 0,
-      hint: "The initials begin with I, A, and E."
+      hint: "He earned 265 points in 9th grade and 270 points in 11th grade."
     },
     {
-      prompt: "What is his overall IELTS band score?",
-      options: ["6.5", "7.0", "7.5"],
-      answer: 1,
-      hint: "It is listed in the Exams & Athletics stage."
+      prompt: "Which option matches Vaqif's IELTS overall and section scores?",
+      options: [
+        "Overall 7.0; Listening 7.5, Reading 6.5, Writing 6.5, Speaking 6.5",
+        "Overall 7.0; Listening 6.5, Reading 7.5, Writing 6.5, Speaking 6.5",
+        "Overall 6.5; Listening 7.5, Reading 6.5, Writing 6.5, Speaking 6.5"
+      ],
+      answer: 0,
+      hint: "The overall score is 7.0, with Listening at 7.5 and each other section at 6.5."
     }
   ];
 
