@@ -1,65 +1,72 @@
-<<<<<<< HEAD
-# Site-1101
-=======
 # Vaqif Seyidzade — SITE 1101
 
-Personal site for **SITE 1101: Principles of Information Systems** at ADA University. Static HTML, CSS, and JavaScript. No build step and no framework.
+A static portfolio for **SITE 1101: Principles of Information Systems** at ADA University. It introduces Vaqif Seyidzade, highlights his academic and athletic milestones, and documents three Team 19 course projects. The site uses semantic HTML, CSS, and vanilla JavaScript; there is no package manager or build step.
 
 GitHub: [useradicto](https://github.com/useradicto)
 
-## View it
+## Pages and features
 
-From this folder:
+- **Home** — Short introduction, achievements, and links to selected coursework.
+- **About** — School progression, olympiad and camp experience, exam scores, sports, and the interactive Career & Milestone Quest.
+- **Projects** — Three embedded project videos, category filters, expandable project notes, and a link to the programming and olympiad profile.
+- **Theme** — Light and dark themes, with the selected theme saved in the browser’s local storage.
+- **Responsive embeds** — YouTube videos use 16:9 containers and include direct “Watch on YouTube” links.
+
+## Project structure
+
+```text
+index.html                 Home page
+about.html                 Biography and Career & Milestone Quest
+projects.html              SITE 1101 projects and YouTube embeds
+css/
+  styles.css               Shared layout, themes, and responsive styles
+js/
+  main.js                  Theme, navigation, year, and image fallbacks
+  gamified-about.js        About-page milestone quest and quiz
+  projects.js              Project category filters
+assets/
+  images/
+    favicon.svg
+    mark.svg
+    project-code.svg
+    project-gates.svg
+    project-robot.svg
+    project-site.svg
+    profile.jpg            Optional portrait for the home page
+```
+
+`profile.jpg` is optional and is not included by default. Add Vaqif’s portrait at that path to replace the styled “VS” monogram fallback.
+
+## Run locally
+
+From the repository root, start Python’s built-in static server:
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8000
 ```
 
-Open `http://localhost:8080`. Opening `index.html` directly also works. Google Fonts need a network connection either way.
+Open [http://localhost:8000](http://localhost:8000). Stop the server with `Ctrl+C`. Serving over HTTP is recommended so local storage and relative assets behave consistently. Google Fonts and YouTube videos require an internet connection; each project video also has a direct YouTube link.
 
-## Files
+## Project videos
 
-```
-index.html              Home
-about.html              Biography and the proofing game
-projects.html           The four course projects
-css/styles.css          Layout, type, light and dark themes
-js/main.js              Theme, menu, year, image fallbacks
-js/gamified-about.js    About-page game (loaded only there)
-assets/images/          SVG plates and the favicon
-```
+The project page embeds these videos using `youtube-nocookie.com`:
 
-## Theme
+| Project | Embed ID | Watch on YouTube |
+| --- | --- | --- |
+| Project 1 — Logic gates | `r0577YHc6mA` | [Open video](https://www.youtube.com/watch?v=r0577YHc6mA) |
+| Hour of Code / Hour of AI — Bilajari School | `iyg2rI6tQaw` | [Open video](https://www.youtube.com/watch?v=iyg2rI6tQaw) |
+| EV3 / Mindstorms robotics | `P60LoQL7lPM` | [Open video](https://www.youtube.com/watch?v=P60LoQL7lPM) |
 
-The first visit is light: off-white `#FAF9F6`, charcoal `#18181B`, slate blue `#1E3A8A`, amber `#D97706`. The header button writes `theme` as `light` or `dark` in `localStorage`. A short script in each page `<head>` reads that value before paint, so a saved dark theme does not flash white.
+Each iframe has a descriptive title and sits in the shared `.video-embed` 16:9 wrapper. Keep the direct watch link alongside any new embed so visitors still have a route to the video if embedding is unavailable.
 
-## About page
+## Deploy with GitHub Pages
 
-Five words in the biography are swapped for a wrong reading. Choose the reading that matches the site. Progress is stored under `draft-proofed`. **Reset the draft** puts the mistakes back.
+The repository is `useradicto/SITE-1101`. To publish it:
 
-With JavaScript off, the essay stays in its corrected wording.
+1. Push the site files to the repository’s `main` branch, with `index.html` at the repository root.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select `main` and the `/(root)` folder, then save.
+5. Wait for the Pages deployment to finish. The project site will be available at [https://useradicto.github.io/SITE-1101/](https://useradicto.github.io/SITE-1101/).
 
-## Images
-
-Illustrations are SVG. `js/main.js` listens to every `img`. If a file is missing or fails, the broken icon is replaced by a hatched stand-in that keeps the alt text.
-
-## Video embeds
-
-Wrap a YouTube iframe in `.video-embed` to keep it at 16:9 without overflowing its column on smaller screens:
-
-```html
-<div class="video-embed">
-  <iframe
-    src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-    title="Video title"
-    loading="lazy"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen></iframe>
-</div>
-```
-
-## Type
-
-[Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) for text, [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for labels, navigation, and the file table.
->>>>>>> 294fd04 (Initialize SITE 1101 portfolio structure and design system)
+The pages use relative links for local files, so they work both at the project-site URL and in a local preview.

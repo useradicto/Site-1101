@@ -10,6 +10,7 @@
   --accent: #1e3a8a;
   --accent-ink: #faf9f6;
   --amber: #d97706;
+  --amber-text: #924900;
   --amber-soft: rgba(217, 119, 6, 0.16);
   --paper: #f3f1ea;
   --sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -29,6 +30,7 @@
   --accent: #1e3a8a;
   --accent-ink: #faf9f6;
   --amber: #e3a008;
+  --amber-text: #e3a008;
   --amber-soft: rgba(227, 160, 8, 0.18);
   --paper: #1e1d1a;
 }
@@ -505,7 +507,7 @@ h3 {
     linear-gradient(135deg, transparent 49.8%, var(--line) 50%, transparent 50.2%),
     linear-gradient(45deg, transparent 49.8%, var(--line) 50%, transparent 50.2%),
     var(--paper);
-  color: var(--accent);
+  color: var(--link);
   font-family: var(--mono);
   font-size: clamp(4rem, 9vw, 7rem);
   letter-spacing: -0.1em;
@@ -1010,7 +1012,7 @@ h3 {
   border: 1px solid transparent;
   border-bottom: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 0.72rem;
   text-align: left;
@@ -1103,7 +1105,7 @@ h3 {
   flex: 0 0 auto;
   padding: 0.18rem 0.32rem;
   border: 1px solid var(--line);
-  color: var(--amber);
+  color: var(--amber-text);
   font-family: var(--mono);
   font-size: 0.68rem;
 }
@@ -1210,7 +1212,7 @@ h3 {
 }
 
 .quiz-feedback[data-result="wrong"] {
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .quiz-next {
@@ -1235,7 +1237,7 @@ h3 {
   place-items: center;
   border: 1px solid var(--amber);
   border-radius: 50%;
-  color: var(--amber);
+  color: var(--amber-text);
   font-family: var(--mono);
 }
 
@@ -1354,7 +1356,7 @@ h3 {
 }
 
 .project-score {
-  color: var(--amber);
+  color: var(--amber-text);
   font-family: var(--mono);
   font-size: 1.05rem;
   font-weight: 500;
