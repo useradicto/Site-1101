@@ -109,13 +109,13 @@
           </article>
           <article class="highlight-card">
             <p class="highlight-card__index">05 / Exams</p>
-            <h3>Buraxılış scores</h3>
-            <p>265 in the 9th-grade exam and 270 in the 11th-grade exam.</p>
+            <h3>Government university exam scores</h3>
+            <p>265 points in 9th grade and 270 points in 11th grade on the government university entrance/state exam.</p>
           </article>
           <article class="highlight-card">
             <p class="highlight-card__index">06 / English</p>
-            <h3>IELTS 7.0</h3>
-            <p>IELTS overall band score: 7.0.</p>
+            <h3>IELTS overall 7.0</h3>
+            <p>Listening 7.5, Reading 6.5, Writing 6.5, and Speaking 6.5.</p>
           </article>
           <article class="highlight-card highlight-card--wide">
             <p class="highlight-card__index">07 / Outside class</p>
@@ -160,6 +160,120 @@
           </a>
         </div>
       </section>
+
+      <section class="band" id="sushi-game" aria-labelledby="sushi-game-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">30-second challenge</p>
+            <h2 id="sushi-game-title">Bobo Sushi &amp; Logic Rush</h2>
+          </div>
+          <p class="section-heading__note">Read the ticket, solve the quick logic check, and keep the kitchen moving.</p>
+        </div>
+        <div class="sushi-game" data-sushi-game>
+          <div class="sushi-game__stats" aria-label="Game scores">
+            <p><span>Time</span><strong data-game-timer>30</strong><span>sec</span></p>
+            <p><span>Score</span><strong data-game-score>0</strong><span>points</span></p>
+            <p><span>Best</span><strong data-game-best>0</strong><span>points</span></p>
+          </div>
+          <div class="sushi-game__round">
+            <p class="kicker" data-game-category>Ready when you are</p>
+            <h3 id="sushi-game-question" data-game-question aria-live="polite" aria-atomic="true">Start the timer to get your first order.</h3>
+            <div class="sushi-game__choices" data-game-choices role="group" aria-labelledby="sushi-game-question" hidden></div>
+            <p class="sushi-game__message" data-game-message role="status" aria-live="polite">Correct answers are worth 10 points.</p>
+            <p class="sushi-game__storage-message" data-game-storage-message aria-live="polite"></p>
+            <button class="button button--primary" type="button" data-game-start>Start 30-second game</button>
+          </div>
+        </div>
+        <noscript><p class="note">The sushi game needs JavaScript. The rest of the portfolio is available without it.</p></noscript>
+      </section>
+
+      <section class="band" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Say hello</p>
+            <h2 id="contact-title">Contact me</h2>
+          </div>
+          <p class="section-heading__note">For a project, a question, or just to connect.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <p class="contact-card__label">Instagram</p>
+            <h3>Follow along</h3>
+            <a class="contact-card__link" href="https://instagram.com/vagifszade" target="_blank" rel="noopener noreferrer">@vagifszade<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </article>
+          <article class="contact-card">
+            <p class="contact-card__label">Email</p>
+            <h3>Write to me</h3>
+            <div class="contact-card__actions">
+              <a class="contact-card__link" href="mailto:vaqifs.sv@gmail.com">vaqifs.sv@gmail.com</a>
+              <button class="button" type="button" data-copy-email="vaqifs.sv@gmail.com">Copy email</button>
+            </div>
+            <p class="copy-status" data-copy-status aria-live="polite"></p>
+          </article>
+          <article class="contact-card">
+            <p class="contact-card__label">GitHub</p>
+            <h3>See what I’m building</h3>
+            <a class="contact-card__link" href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer">github.com/useradicto<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="band feedback-section" aria-labelledby="feedback-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Leave a note</p>
+            <h2 id="feedback-title">Feedback</h2>
+          </div>
+          <p class="section-heading__note">I’d be glad to hear what worked or what could be clearer.</p>
+        </div>
+        <div class="feedback-layout">
+          <form class="feedback-form" data-feedback-form>
+            <p class="feedback-form__intro">Name and message are required. Topic and rating are optional.</p>
+            <div class="feedback-fields">
+              <div class="feedback-field">
+                <label for="feedback-name">Name</label>
+                <input id="feedback-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+              </div>
+              <div class="feedback-field">
+                <label for="feedback-topic">Topic (optional)</label>
+                <select id="feedback-topic" name="topic">
+                  <option value="">General feedback</option>
+                  <option value="Site design">Site design</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Mini-game">Mini-game</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="feedback-field">
+                <label for="feedback-rating">Rating (optional)</label>
+                <select id="feedback-rating" name="rating">
+                  <option value="">No rating</option>
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Good</option>
+                  <option value="3">3 — Okay</option>
+                  <option value="2">2 — Needs work</option>
+                  <option value="1">1 — Poor</option>
+                </select>
+              </div>
+              <div class="feedback-field feedback-field--wide">
+                <label for="feedback-message">Message</label>
+                <textarea id="feedback-message" name="message" maxlength="500" required></textarea>
+              </div>
+            </div>
+            <p class="feedback-form__intro">This static GitHub Pages site saves feedback only in this browser. It is not sent to Vaqif or shared with other visitors; a connected form backend would be needed for that.</p>
+            <div class="feedback-form__actions">
+              <button class="button button--primary" type="submit">Save feedback</button>
+              <p class="feedback-status" data-feedback-status aria-live="polite"></p>
+            </div>
+          </form>
+          <section class="feedback-list" aria-labelledby="feedback-list-title">
+            <h3 id="feedback-list-title">Saved in this browser</h3>
+            <p class="feedback-list__intro">Feedback saved here appears below on this device and browser only.</p>
+            <div class="feedback-entries" data-feedback-entries aria-live="polite"></div>
+            <p class="feedback-empty" data-feedback-empty>No feedback saved in this browser yet.</p>
+          </section>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -185,5 +299,7 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/minigame.js"></script>
+  <script src="js/contact-feedback.js"></script>
 </body>
 </html>

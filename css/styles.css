@@ -727,6 +727,116 @@ h3 {
   font-size: 0.82rem;
 }
 
+.sushi-game {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber-strong);
+  background: var(--paper);
+}
+
+.sushi-game__stats {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-right: 1px solid var(--line);
+}
+
+.sushi-game__stats p {
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sushi-game__stats p:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sushi-game__stats span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sushi-game__stats strong {
+  color: var(--amber-text);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.sushi-game__round {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 1.2rem;
+}
+
+.sushi-game__round h3 {
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.35;
+}
+
+.sushi-game__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.sushi-game__choices[hidden] {
+  display: none;
+}
+
+.sushi-game__choice {
+  min-width: 0;
+  min-height: 3.2rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.sushi-game__choice:hover:not(:disabled) {
+  border-color: var(--amber-strong);
+}
+
+.sushi-game__choice.is-correct {
+  border-color: var(--amber-strong);
+  background: var(--amber-soft);
+}
+
+.sushi-game__choice.is-wrong {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+
+.sushi-game__choice:disabled {
+  cursor: default;
+}
+
+.sushi-game__message,
+.sushi-game__storage-message {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.sushi-game__storage-message {
+  font-size: 0.78rem;
+}
+
 .feedback-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1664,6 +1774,67 @@ h3 {
   background: var(--paper);
 }
 
+.website-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--amber-strong);
+  background: var(--paper);
+}
+
+.website-project-preview {
+  display: flex;
+  min-width: 0;
+  min-height: 15rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.website-project-preview__brand {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+}
+
+.website-project-preview__url {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.website-project-card__body {
+  min-width: 0;
+}
+
+.website-project-card__body .kicker {
+  margin-bottom: 0.45rem;
+}
+
+.website-project-card__body h2 {
+  margin-bottom: 0.65rem;
+}
+
+.website-project-card__body > p:not(.kicker) {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.olympiad-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
 .olympiad-card .kicker {
   margin-bottom: 0.5rem;
 }
@@ -1807,8 +1978,23 @@ figcaption {
   .notes,
   .footer-grid,
   .project-card__content,
-  .feedback-layout {
+  .website-project-card,
+  .feedback-layout,
+  .sushi-game {
     grid-template-columns: 1fr;
+  }
+
+  .sushi-game__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sushi-game__stats p {
+    justify-items: center;
+    padding: 0;
+    border: 0;
+    text-align: center;
   }
 
   .contact-grid {
@@ -1912,8 +2098,17 @@ figcaption {
   .quest-card-grid,
   .quiz-options,
   .contact-grid,
-  .feedback-fields {
+  .feedback-fields,
+  .sushi-game__choices {
     grid-template-columns: 1fr;
+  }
+
+  .sushi-game__stats {
+    gap: 0.25rem;
+  }
+
+  .sushi-game__stats span {
+    font-size: 0.6rem;
   }
 
   .highlight-card--wide,
@@ -1960,6 +2155,10 @@ figcaption {
     flex-direction: column;
     gap: 1rem;
     padding: 1rem;
+  }
+
+  .website-project-preview {
+    min-height: 12rem;
   }
 
   .school-timeline li {
