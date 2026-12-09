@@ -120,6 +120,7 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--amber-strong);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--bg);
 }
 
 ::selection {
@@ -675,22 +676,56 @@ h3 {
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  gap: 0.85rem;
 }
 
-.contact-card {
-  display: flex;
+.contact-widget {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.8rem;
   min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
+  min-height: 9.25rem;
   padding: 1rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--amber-strong);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
 }
 
-.contact-card__label {
+a.contact-widget:hover {
+  transform: translateY(-3px);
+  border-color: var(--amber-strong);
+  color: var(--ink);
+  box-shadow: 0 0.65rem 1.5rem rgba(24, 24, 27, 0.12);
+}
+
+.contact-widget__icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--amber-strong);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.contact-widget__icon svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.contact-widget__body {
+  display: grid;
+  align-content: start;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.contact-widget__label {
   color: var(--amber-text);
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -698,26 +733,57 @@ h3 {
   text-transform: uppercase;
 }
 
-.contact-card h3 {
-  font-size: 1.05rem;
+.contact-widget__value {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
-.contact-card__link {
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  font-size: 0.9rem;
+.contact-widget__body a.contact-widget__value {
   text-decoration-color: var(--amber-strong);
 }
 
-.contact-card__link:hover {
-  color: var(--amber-text);
+.contact-widget__hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
 }
 
-.contact-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
+.contact-widget__arrow {
+  color: var(--amber-text);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.contact-widget--email {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.contact-widget__actions {
+  align-self: center;
+}
+
+.contact-widget__copy {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--amber-strong);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.contact-widget__copy:hover:not(:disabled),
+.contact-widget__copy.is-copied {
+  border-color: var(--amber-strong);
+  background: var(--amber-strong);
+  color: var(--amber-ink);
+}
+
+.contact-widget__copy:disabled {
+  cursor: wait;
 }
 
 .copy-status,
@@ -2001,6 +2067,10 @@ figcaption {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .contact-widget {
+    padding: 0.85rem;
+  }
+
   .about-section__heading {
     grid-template-columns: 1fr;
     gap: 0.65rem;
@@ -2101,6 +2171,19 @@ figcaption {
   .feedback-fields,
   .sushi-game__choices {
     grid-template-columns: 1fr;
+  }
+
+  .contact-widget--email {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .contact-widget--email .contact-widget__actions,
+  .contact-widget--email .copy-status {
+    grid-column: 2;
+  }
+
+  .contact-widget--email .contact-widget__actions {
+    align-self: start;
   }
 
   .sushi-game__stats {

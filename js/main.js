@@ -140,8 +140,66 @@
     if (slot) slot.textContent = String(new Date().getFullYear());
   }
 
+  function legacyCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    try {
+      field.select();
+      if (!document.execCommand("copy")) {
+        throw new Error("Clipboard copy was not permitted.");
+      }
+    } finally {
+      field.remove();
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        legacyCopy(text);
+      });
+    }
+    return Promise.resolve().then(function () {
+      legacyCopy(text);
+    });
+  }
+
+  function initCopyButtons() {
+    document.querySelectorAll("[data-copy-email]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var widget = button.closest(".contact-widget");
+        var status = widget && widget.querySelector("[data-copy-status]");
+        var email = button.getAttribute("data-copy-email");
+
+        button.disabled = true;
+        button.textContent = "Copying…";
+        if (status) status.textContent = "";
+
+        copyText(email).then(function () {
+          button.textContent = "Copied";
+          button.classList.add("is-copied");
+          if (status) status.textContent = "Copied to clipboard.";
+          window.setTimeout(function () {
+            button.textContent = "Copy";
+            button.classList.remove("is-copied");
+            button.disabled = false;
+          }, 1800);
+        }).catch(function () {
+          button.textContent = "Copy";
+          button.disabled = false;
+          if (status) status.textContent = "Copy failed. Select and copy the email address instead.";
+        });
+      });
+    });
+  }
+
   initTheme();
   initMenu();
   initImages(document);
   initYear();
+  initCopyButtons();
 })();
