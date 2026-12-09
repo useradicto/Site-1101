@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Vaqif Seyidzade</title>
+  <meta name="description" content="A short biography of Vaqif Seyidzade, SITE 1101 at ADA University, with a small game that asks you to proof five words.">
+  <meta name="author" content="Vaqif Seyidzade">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">VS</span>
+        <span class="brand__name">Vaqif Seyidzade</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+      <div class="bar__tools">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span class="theme-toggle__key">Theme</span>
+          <span class="theme-toggle__value">Light</span>
+          </button>
+        <a class="icon-link" href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer" aria-label="GitHub: useradicto (opens in a new tab)">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.87c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <p class="page-index">02 — About</p>
+      <div class="split">
+        <aside class="draft-panel">
+          <p class="kicker">A small game</p>
+          <h2>Proof the draft</h2>
+          <p>Five underlined words are showing a wrong reading. Pick the one that fits the rest of the site: the course, the GitHub date, and how these pages were built. Your picks stay in this browser.</p>
+          <p class="score" id="draft-score">0 of 5 set</p>
+          <p class="stamp" id="draft-stamp" hidden>Draft proofed</p>
+          <button class="text-button" id="draft-reset" type="button">Reset the draft</button>
+          <figure class="aside-figure frame">
+            <img src="assets/images/mark.svg" width="800" height="1000" alt="Typographic monogram with the letters VS on an off-white field">
+            <figcaption>Same mark as the home page.</figcaption>
+          </figure>
+        </aside>
+
+        <div>
+          <div class="tray" id="draft-tray">
+            <p class="tray__prompt" id="draft-prompt">Select an underlined word in the essay.</p>
+            <div class="tray__options" id="draft-options"></div>
+          </div>
+          <article class="essay prose" data-draft>
+            <h2>Biography</h2>
+            <p>My name is Vaqif Seyidzade. I study at ADA University, and this semester I am in SITE 1101, Principles of <button type="button" class="proof" data-proof="field" data-decoy="computer science" data-options="computer science|information systems|data science">information systems</button>. The definition we keep using is plain enough: an information system takes something in, works on it, sends something out, and checks whether that output was any good.</p>
+            <p>I care more about that loop than about collecting product names. Under the hood this site is <button type="button" class="proof" data-proof="stack" data-decoy="a React app" data-options="a React app|a WordPress theme|plain HTML">plain HTML</button>: one stylesheet and two scripts. If a picture fails to load, the page says so in type instead of showing <button type="button" class="proof" data-proof="picture" data-decoy="a blank hole" data-options="a blank hole|a broken icon|an advertisement">a broken icon</button>. The light and dark themes stay in this browser.</p>
+            <p>The GitHub name on the navigation is useradicto. I opened it in <button type="button" class="proof" data-proof="opened" data-decoy="March 2019" data-options="March 2019|December 2023|September 2026">December 2023</button>. As I write this, there is still nothing public on it. This website is what I want to put there first.</p>
+            <p>The ideas I am trying to keep straight are ordinary and easy to blur: data is not yet information, <button type="button" class="proof" data-proof="gate" data-decoy="a pie chart" data-options="a pie chart|a login screen|a logic gate">a logic gate</button> is a circuit before it is a symbol, and a network is mostly other machines agreeing on a format. The projects page is the lab version of that list.</p>
+          </article>
+          <noscript>
+            <p class="note">JavaScript is off, so the essay stays in its corrected form and the theme stays light.</p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Vaqif Seyidzade</p>
+        <p class="colophon">Student site for SITE 1101 at ADA University. © <span data-year>2026</span></p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Colophon</h2>
+        <p class="colophon">Set in Plus Jakarta Sans and JetBrains Mono. The theme you pick stays in this browser.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/gamified-about.js"></script>
+</body>
+</html>

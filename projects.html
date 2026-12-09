@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Vaqif Seyidzade</title>
+  <meta name="description" content="Four SITE 1101 projects from Fall 2026: logic gates, Hour of Code, a LEGO robot, and this website.">
+  <meta name="author" content="Vaqif Seyidzade">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">VS</span>
+        <span class="brand__name">Vaqif Seyidzade</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+      <div class="bar__tools">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="theme-toggle__swatch" aria-hidden="true"></span>
+          <span class="theme-toggle__key">Theme</span>
+          <span class="theme-toggle__value">Light</span>
+        </button>
+        <a class="icon-link" href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer" aria-label="GitHub: useradicto (opens in a new tab)">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.87c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="page-index">03 — Projects</p>
+        <h1>Projects</h1>
+        <p class="lede">Four projects sit on the SITE 1101 calendar this fall. The first three were team labs. I can describe the brief. The breadboard and the robot are not in a public repository, so there is no demo link under them.</p>
+      </header>
+
+      <div class="project-list">
+        <article class="project" id="gates">
+          <p class="project__index">01</p>
+          <figure class="frame">
+            <img src="assets/images/project-gates.svg" width="640" height="400" alt="Line drawing of an AND gate with two inputs and one output">
+          </figure>
+          <div>
+            <p class="meta">Team · Project 1 · 10.5/10</p>
+            <h2>Logic on a breadboard</h2>
+            <p>Build basic gates from transistors and ordinary parts. AND, OR, and NOT have to show up as a voltage before they become a symbol in a notebook. The drawing here is the symbol. The lab was the messier version, with wires.</p>
+          </div>
+        </article>
+
+        <article class="project" id="hour">
+          <p class="project__index">02</p>
+          <figure class="frame">
+            <img src="assets/images/project-code.svg" width="640" height="400" alt="Three horizontal rules of different lengths, like lines of a short program, with an amber cursor">
+          </figure>
+          <div>
+            <p class="meta">Team · Project 2</p>
+            <h2>Hour of Code at Bilajari School</h2>
+            <p>A short programming activity at Bilajari School, built around sequence, a choice, and a loop. In class that trio is called name binding, selection, and repetition: do these steps, sometimes skip, sometimes go again.</p>
+          </div>
+        </article>
+
+        <article class="project" id="robot">
+          <p class="project__index">03</p>
+          <figure class="frame">
+            <img src="assets/images/project-robot.svg" width="640" height="400" alt="Grid diagram with a square marker, a path, and an amber goal">
+          </figure>
+          <div>
+            <p class="meta">Team · Project 3</p>
+            <h2>Robotics: a robot on the floor</h2>
+            <p>Program a LEGO robot. An instruction that looked finished on a screen has to survive a motor, a sensor, and a floor. The picture is a grid and a path, which is as close as a static page gets to that afternoon.</p>
+          </div>
+        </article>
+
+        <article class="project" id="site">
+          <p class="project__index">04</p>
+          <figure class="frame">
+            <img src="assets/images/project-site.svg" width="640" height="400" alt="Wireframe of a page with a header bar, a title block, and three columns">
+          </figure>
+          <div>
+            <p class="meta">Individual · Project 4</p>
+            <h2>The site you are on</h2>
+            <p>A personal site in HTML, CSS, and JavaScript. The stylesheet and <code class="token">main.js</code> are shared. The About page has its own script, so the game does not load anywhere else. There is no build step. If you are reading this, you are looking at the delivered files.</p>
+            <p class="note">The pieces I wanted to get right are the ones you can check: a sticky bar, a theme that remains after a reload, a stand-in when a picture fails, and five words on the About page that you can set back.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="closing">The calendar and the wording of the labs live on the <a href="https://ada-site.github.io/SITE-1101/" target="_blank" rel="noopener noreferrer">SITE 1101 course site<span class="visually-hidden"> (opens in a new tab)</span></a>. If a date there moves, that page wins.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Vaqif Seyidzade</p>
+        <p class="colophon">Student site for SITE 1101 at ADA University. © <span data-year>2026</span></p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="https://github.com/useradicto" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Colophon</h2>
+        <p class="colophon">Set in Plus Jakarta Sans and JetBrains Mono. The theme you pick stays in this browser.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

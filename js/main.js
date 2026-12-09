@@ -1,0 +1,147 @@
+(function () {
+  var THEME_KEY = "theme";
+
+  function storageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {
+      /* Private mode and blocked storage should still switch the theme. */
+    }
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function syncThemeColor(theme) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", theme === "dark" ? "#141413" : "#FAF9F6");
+  }
+
+  function paintToggle(button, theme) {
+    var value = button.querySelector(".theme-toggle__value");
+    if (value) value.textContent = theme === "dark" ? "Dark" : "Light";
+    button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    button.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) storageSet(THEME_KEY, theme);
+    syncThemeColor(theme);
+    var button = document.querySelector("#theme-toggle");
+    if (button) paintToggle(button, theme);
+  }
+
+  function initTheme() {
+    var button = document.querySelector("#theme-toggle");
+    var theme = currentTheme();
+    applyTheme(theme, false);
+    if (!button) return;
+    button.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  function initMenu() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.querySelector("#site-nav");
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!nav.classList.contains("is-open"));
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!nav.classList.contains("is-open")) return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  function showFallback(img) {
+    if (!img.isConnected || img.getAttribute("data-fallback-applied") === "true") return;
+    img.setAttribute("data-fallback-applied", "true");
+
+    var profile = img.closest(".profile-photo");
+    if (profile) {
+      profile.classList.add("profile-photo--fallback");
+      img.remove();
+      return;
+    }
+
+    var alt = (img.getAttribute("alt") || "").trim();
+    var fallback = document.createElement("div");
+    fallback.className = "img-fallback";
+
+    var width = Number(img.getAttribute("width"));
+    var height = Number(img.getAttribute("height"));
+    if (width > 0 && height > 0) fallback.style.aspectRatio = width + " / " + height;
+
+    var label = document.createElement("p");
+    label.className = "img-fallback__label";
+    label.textContent = "Image unavailable";
+
+    var caption = document.createElement("p");
+    caption.className = "img-fallback__caption";
+    caption.textContent = alt || "Untitled image";
+
+    fallback.append(label, caption);
+    img.replaceWith(fallback);
+  }
+
+  function initImages(root) {
+    var images = (root || document).querySelectorAll("img");
+    images.forEach(function (img) {
+      if (img.getAttribute("data-fallback-armed") === "true") return;
+      img.setAttribute("data-fallback-armed", "true");
+      img.addEventListener("error", function () {
+        showFallback(img);
+      });
+      if (img.complete && img.naturalWidth === 0) showFallback(img);
+    });
+  }
+
+  function initYear() {
+    var slot = document.querySelector("[data-year]");
+    if (slot) slot.textContent = String(new Date().getFullYear());
+  }
+
+  initTheme();
+  initMenu();
+  initImages(document);
+  initYear();
+})();
