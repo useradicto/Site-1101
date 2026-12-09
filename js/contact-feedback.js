@@ -5,46 +5,6 @@
   var emptyMessage = document.querySelector("[data-feedback-empty]");
   var feedbackStatus = document.querySelector("[data-feedback-status]");
 
-  function legacyCopy(text) {
-    var field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    var copied = document.execCommand("copy");
-    field.remove();
-    if (!copied) throw new Error("Clipboard copy was not permitted.");
-  }
-
-  function initCopyButtons() {
-    document.querySelectorAll("[data-copy-email]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var card = button.closest(".contact-card");
-        var status = card && card.querySelector("[data-copy-status]");
-        var email = button.getAttribute("data-copy-email");
-        var copy;
-
-        if (navigator.clipboard && window.isSecureContext) {
-          copy = navigator.clipboard.writeText(email).catch(function () {
-            legacyCopy(email);
-          });
-        } else {
-          copy = Promise.resolve().then(function () {
-            legacyCopy(email);
-          });
-        }
-
-        copy.then(function () {
-          if (status) status.textContent = "Email copied to clipboard.";
-        }).catch(function () {
-          if (status) status.textContent = "Copy failed. You can select the email address and copy it manually.";
-        });
-      });
-    });
-  }
-
   function isValidEntry(entry) {
     return entry &&
       typeof entry.name === "string" &&
@@ -169,6 +129,5 @@
     });
   }
 
-  initCopyButtons();
   initFeedback();
 })();

@@ -6,10 +6,10 @@ GitHub: [useradicto](https://github.com/useradicto)
 
 ## Pages and features
 
-- **Home** — Introduction, achievements, coursework highlights, the mini-game, Contact Me, and Feedback.
+- **Home** — Introduction, achievements, coursework highlights, the MMA GOAT Tournament, Contact Me, and Feedback.
 - **About** — School progression, olympiad and camp experience, sports, and the interactive Career & Milestone Quest. Government university entrance/state exam scores: **265 points in 9th grade** and **270 points in 11th grade**. IELTS: **7.0 overall**, with **7.5 Listening**, **6.5 Reading**, **6.5 Writing**, and **6.5 Speaking**.
 - **Projects** — Project 1 (logic gates, **10.5 / 10**), Project 2 (Hour of Code / Hour of AI at Bilajari School), and Project 3 (EV3 / Mindstorms robotics), each with an embedded YouTube video and a direct watch link. Also includes expandable notes, a link to the [Bobo Sushi Baku website](https://bobosushibaku.netlify.app/), [GitHub](https://github.com/useradicto), and Codeforces profile [lilpluton](https://codeforces.com/profile/lilpluton).
-- **Bobo Sushi & Logic Rush** — A 30-second order-and-logic game with a live timer, score, restart control, and browser-local best score.
+- **MMA GOAT Tournament** — A head-to-head bracket with all-weight-class and division filters, fighter portraits, style notes, left/right arrow or `1`/`2` keyboard picks, round progression, a champion screen, and a champion tally saved in this browser.
 - **Theme** — Light and dark themes, with the selected theme saved in the browser’s local storage.
 - **Contact Me** — Instagram [@vagifszade](https://instagram.com/vagifszade), [vaqifs.sv@gmail.com](mailto:vaqifs.sv@gmail.com) with a copy-to-clipboard button, and [GitHub](https://github.com/useradicto).
 - **Feedback** — Visitors can submit a name and message, with optional topic and rating. Entries are displayed and stored only in the current browser’s local storage; static GitHub Pages does not send them to Vaqif.
@@ -25,7 +25,7 @@ css/
   styles.css               Shared layout, themes, and responsive styles
 js/
   main.js                  Theme, navigation, year, and image fallbacks
-  minigame.js              Bobo Sushi & Logic Rush game and best score
+  mma-bracket.js           MMA GOAT Tournament and local champion tally
   contact-feedback.js      Email copying and browser-local feedback
   gamified-about.js        About-page milestone quest and quiz
   projects.js              Project category filters
@@ -38,6 +38,7 @@ assets/
     project-robot.svg
     project-site.svg
     profile.jpg            Optional portrait for the home page
+    fighters/               Locally hosted fighter portraits with on-card credits
 ```
 
 `profile.jpg` is optional and is not included by default. Add Vaqif’s portrait at that path to replace the styled “VS” monogram fallback.
@@ -67,6 +68,8 @@ The Projects page embeds these three Team 19 videos using `youtube-nocookie.com`
 Each iframe has a descriptive title and sits in the shared `.video-embed` 16:9 wrapper. Keep the direct watch link alongside any new embed so visitors still have a route to the video if embedding is unavailable.
 
 The Bobo Sushi Baku website is linked directly at [bobosushibaku.netlify.app](https://bobosushibaku.netlify.app/); the portfolio uses a preview card instead of an iframe, so the link works even if the live site blocks embedding.
+
+The MMA tournament's portraits are stored locally in `assets/images/fighters/`. Each fighter card links to its Wikimedia Commons source and the applicable photo license; the bracket tally is saved only in the current browser.
 
 ## Deploy with GitHub Pages
 
