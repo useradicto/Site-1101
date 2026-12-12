@@ -429,7 +429,7 @@ h3 {
 
 .home-hero .hero__copy {
   width: 100%;
-  max-width: 66rem;
+  max-width: none;
 }
 
 .home-hero h1 {

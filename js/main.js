@@ -133,22 +133,6 @@
     if (slot) slot.textContent = String(new Date().getFullYear());
   }
 
-  function initMonogramToggle() {
-    var button = document.querySelector("[data-monogram-toggle]");
-    var value = document.querySelector("[data-monogram-value]");
-    if (!button || !value) return;
-
-    button.addEventListener("click", function () {
-      var showGitHub = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", showGitHub ? "true" : "false");
-      button.setAttribute(
-        "aria-label",
-        showGitHub ? "Show location: Baku · AZ" : "Show GitHub: @useradicto"
-      );
-      value.textContent = showGitHub ? "GitHub: @useradicto" : "Baku · AZ";
-    });
-  }
-
   function legacyCopy(text) {
     var field = document.createElement("textarea");
     field.value = text;
@@ -210,6 +194,5 @@
   initMenu();
   initImages(document);
   initYear();
-  initMonogramToggle();
   initCopyButtons();
 })();
