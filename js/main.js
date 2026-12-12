@@ -96,13 +96,6 @@
     if (!img.isConnected || img.getAttribute("data-fallback-applied") === "true") return;
     img.setAttribute("data-fallback-applied", "true");
 
-    var profile = img.closest(".profile-photo");
-    if (profile) {
-      profile.classList.add("profile-photo--fallback");
-      img.remove();
-      return;
-    }
-
     var alt = (img.getAttribute("alt") || "").trim();
     var fallback = document.createElement("div");
     fallback.className = "img-fallback";
@@ -138,6 +131,22 @@
   function initYear() {
     var slot = document.querySelector("[data-year]");
     if (slot) slot.textContent = String(new Date().getFullYear());
+  }
+
+  function initMonogramToggle() {
+    var button = document.querySelector("[data-monogram-toggle]");
+    var value = document.querySelector("[data-monogram-value]");
+    if (!button || !value) return;
+
+    button.addEventListener("click", function () {
+      var showGitHub = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", showGitHub ? "true" : "false");
+      button.setAttribute(
+        "aria-label",
+        showGitHub ? "Show location: Baku · AZ" : "Show GitHub: @useradicto"
+      );
+      value.textContent = showGitHub ? "GitHub: @useradicto" : "Baku · AZ";
+    });
   }
 
   function legacyCopy(text) {
@@ -201,5 +210,6 @@
   initMenu();
   initImages(document);
   initYear();
+  initMonogramToggle();
   initCopyButtons();
 })();
